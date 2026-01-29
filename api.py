@@ -39,7 +39,8 @@ riders = [
 
 class APIHandler(BaseHTTPRequestHandler):
 
-    def _authenticate(self):
+    @staticmethod
+    def _authenticate():
         """Check if the request has valid Basic Authentication credentials"""
         # TODO: TASK 4 - Implement Basic Authentication
         # Steps to implement:
@@ -56,7 +57,8 @@ class APIHandler(BaseHTTPRequestHandler):
         
         return None  # Replace this with your implementation
 
-    def _require_auth(self):
+    @staticmethod
+    def _require_auth():
         """Return True if authentication is required for this endpoint"""
         # TODO: TASK 5 - Implement authentication requirement logic
         # Steps:
@@ -86,7 +88,7 @@ class APIHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(json.dumps(data).encode('utf-8'))
 
-    def do_GET(self):
+    def do_get(self):
         # TODO: TASK 7 - Implement authentication check
         # Steps:
         # 1. Check if authentication is required using _require_auth()
